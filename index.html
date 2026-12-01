@@ -666,7 +666,7 @@
       font-size: 11px;
       font-weight: 600;
       cursor: pointer;
-      padding: 4px 12px;
+      padding: 4px 6px;
       border-radius: 12px;
       transition: color 0.2s ease;
     }
@@ -804,6 +804,15 @@
           <span class="card-chevron">›</span>
         </button>
 
+        <button class="action-card" onclick="switchView('guestbook')">
+          <div>
+            <span class="card-badge">LIVRE D'OR</span>
+            <div class="card-title">Laisser un Mot</div>
+            <div class="card-desc">Partage ton ressenti sur le livre, le jeu ou une rencontre</div>
+          </div>
+          <span class="card-chevron">›</span>
+        </button>
+
         <button class="action-card" onclick="switchView('shop')">
           <div>
             <div class="card-title">Soutien & Casquette Dédicacée</div>
@@ -858,7 +867,7 @@
           Explore l'univers de <em>Le Grand Amour</em> de manière vivante et ludique. Ouvre l'expérience en plein écran ou lance-la directement dans cette page.
         </p>
 
-        <a href="https://claude.ai/artifact/7SXDvYyQCfWuABAFUM1VZm" target="_blank" rel="noopener noreferrer" class="btn-primary-full">
+        <a href="https://le-grand-amour.itch.io/le-grand-amour" target="_blank" rel="noopener noreferrer" class="btn-primary-full">
           <span>🚀</span> Ouvrir le Jeu en plein écran
         </a>
 
@@ -872,6 +881,45 @@
       </div>
     </section>
 
+    <!-- 3B. LIVRE D'OR -->
+    <section id="view-guestbook" class="view">
+      <div class="panel-box">
+        <span class="card-badge">LIVRE D'OR</span>
+        <h2>Laisser un Mot</h2>
+        <p>
+          Partage ton ressenti sur le livre, le jeu ou une rencontre. Ton message s'affiche ici et peut aussi être envoyé directement à William pour rejoindre le Livre d'or officiel.
+        </p>
+
+        <form id="guestbookForm" onsubmit="submitGuestbookMessage(event)" style="display: flex; flex-direction: column; gap: 12px; margin-bottom: 18px;">
+          <div>
+            <label for="gbName" style="display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 4px; color: var(--ink-muted);">Ton prénom ou pseudo</label>
+            <input id="gbName" type="text" required placeholder="Ex. Camille" style="width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface-soft); color: var(--ink); font-size: 15px; font-family: inherit;" />
+          </div>
+
+          <div>
+            <label for="gbTopic" style="display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 4px; color: var(--ink-muted);">À propos de</label>
+            <select id="gbTopic" style="width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface-soft); color: var(--ink); font-size: 15px; font-family: inherit;">
+              <option value="Le Livre">📖 Le Livre</option>
+              <option value="Le Jeu">🎮 Le Jeu</option>
+              <option value="Une Rencontre">✨ Une Rencontre</option>
+              <option value="L'Univers Le Grand Amour">🤍 L'Univers Le Grand Amour</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="gbMessage" style="display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 4px; color: var(--ink-muted);">Ton message</label>
+            <textarea id="gbMessage" rows="4" required placeholder="Écris ici ce que cette lecture, ce jeu ou cette rencontre a éveillé en toi..." style="width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface-soft); color: var(--ink); font-size: 15px; font-family: inherit; resize: vertical;"></textarea>
+          </div>
+
+          <button type="submit" class="btn-primary-full" style="margin-bottom: 0;">
+            <span>✍️</span> Publier et envoyer mon mot
+          </button>
+        </form>
+
+        <div id="guestbookEntries" style="display: flex; flex-direction: column; gap: 10px;"></div>
+      </div>
+    </section>
+
     <!-- 4. BOUTIQUE & SOUTIEN -->
     <section id="view-shop" class="view">
       <div class="panel-box">
@@ -880,6 +928,16 @@
         <p>
           Ce livre est partagé librement pour toucher chaque cœur ouvert. Si ces pages t'ont fait vibrer, tu peux soutenir la démarche par une contribution libre ou commander la <strong>casquette officielle dédicacée à la main</strong> par William Bridoux.
         </p>
+
+        <div class="contact-card" style="border-color: var(--accent); background: linear-gradient(135deg, var(--surface) 0%, var(--surface-soft) 100%);">
+          <div class="contact-label">Contribution Libre & Soutien Immédiat</div>
+          <p style="font-size: 13.5px; color: var(--ink-muted); margin-bottom: 12px;">
+            Paiement sécurisé en un clic via <strong>Apple Pay</strong>, <strong>Google Pay</strong> ou carte bancaire.
+          </p>
+          <a href="https://donate.stripe.com/4gM7sE7vE6Qr9P6aA87Re00" target="_blank" rel="noopener noreferrer" class="btn-primary-full" style="margin-bottom: 0;">
+            <span>💳</span> Contribuer (Apple Pay / Google Pay / CB)
+          </a>
+        </div>
 
         <div class="contact-card">
           <div class="contact-label">Boutique & Casquette Dédicacée</div>
@@ -923,6 +981,10 @@
     <button class="nav-tab" data-target="game" onclick="switchView('game')">
       <span class="nav-icon">🎮</span>
       <span>Le Jeu</span>
+    </button>
+    <button class="nav-tab" data-target="guestbook" onclick="switchView('guestbook')">
+      <span class="nav-icon">💬</span>
+      <span>Livre d'or</span>
     </button>
     <button class="nav-tab" data-target="shop" onclick="switchView('shop')">
       <span class="nav-icon">🧢</span>
@@ -1102,7 +1164,7 @@
       const btn = document.getElementById('embedToggleBtn');
       const isOpen = wrap.classList.toggle('open');
       if (isOpen && !iframe.src) {
-        iframe.src = 'https://claude.ai/artifact/7SXDvYyQCfWuABAFUM1VZm';
+        iframe.src = 'https://le-grand-amour.itch.io/le-grand-amour';
       }
       btn.innerHTML = isOpen ? '<span>✕</span> Masquer l\'aperçu intégré' : '<span>🎮</span> Afficher le jeu directement ici';
     }
@@ -1189,7 +1251,76 @@
     manifestLink.href = URL.createObjectURL(manifestBlob);
     document.head.appendChild(manifestLink);
 
+    // Guestbook (Livre d'or) logic
+    const DEFAULT_GUESTBOOK = [
+      {
+        name: "William Bridoux",
+        topic: "✨ Une Rencontre",
+        text: "Bienvenue dans cet espace vivant. Que ce livre, ce jeu ou notre rencontre réveille en toi la lumière de tes dix-sept ans et la paix du cœur.",
+        date: "Mot d'ouverture"
+      }
+    ];
+
+    function getGuestbookEntries() {
+      try {
+        const saved = JSON.parse(localStorage.getItem('lga_guestbook') || 'null');
+        if (Array.isArray(saved) && saved.length > 0) return saved;
+      } catch (e) {}
+      return DEFAULT_GUESTBOOK;
+    }
+
+    function renderGuestbook() {
+      const container = document.getElementById('guestbookEntries');
+      if (!container) return;
+      const entries = getGuestbookEntries();
+      container.innerHTML = '';
+      entries.forEach(entry => {
+        const card = document.createElement('div');
+        card.className = 'contact-card';
+        card.style.marginBottom = '0';
+        card.innerHTML = `
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px;">
+            <strong style="font-size: 14.5px;">${escapeHtml(entry.name)}</strong>
+            <span style="font-size: 11.5px; color: var(--accent); font-weight: 700;">${escapeHtml(entry.topic)}</span>
+          </div>
+          <p style="font-size: 14px; color: var(--ink); margin-bottom: 6px; white-space: pre-line;">${escapeHtml(entry.text)}</p>
+          <div style="font-size: 11px; color: var(--ink-muted);">${escapeHtml(entry.date)}</div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function submitGuestbookMessage(e) {
+      e.preventDefault();
+      const name = document.getElementById('gbName').value.trim();
+      const topic = document.getElementById('gbTopic').value;
+      const text = document.getElementById('gbMessage').value.trim();
+      if (!name || !text) return;
+
+      const entries = getGuestbookEntries();
+      const today = new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+      entries.unshift({ name, topic, text, date: today });
+      localStorage.setItem('lga_guestbook', JSON.stringify(entries));
+      renderGuestbook();
+
+      document.getElementById('gbMessage').value = '';
+      showToast('Merci pour ton mot !');
+
+      const subject = encodeURIComponent("Livre d'or Le Grand Amour — Mot de " + name);
+      const body = encodeURIComponent("Prénom : " + name + "\nSujet : " + topic + "\n\nMessage :\n" + text);
+      window.location.href = "mailto:W.bridoux89@gmail.com?subject=" + subject + "&body=" + body;
+    }
+
     // Initial render
+    renderGuestbook();
     renderChapter(currentChapterIndex);
   </script>
 </body>
