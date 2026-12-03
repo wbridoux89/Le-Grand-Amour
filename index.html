@@ -885,7 +885,13 @@
     <section id="view-guestbook" class="view">
       <div class="panel-box">
         <span class="card-badge">LIVRE D'OR</span>
-        <h2>Laisser un Mot</h2>
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 8px;">
+          <h2 style="margin-bottom: 0;">Laisser un Mot</h2>
+          <div id="viewCounterBadge" style="display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; background: var(--surface-soft); border: 1px solid var(--border); font-size: 12px; font-weight: 600; color: var(--ink-muted);">
+            <span style="width: 7px; height: 7px; border-radius: 50%; background: var(--accent); display: inline-block;"></span>
+            <span id="viewCounterText">Chargement des vues...</span>
+          </div>
+        </div>
         <p>
           Partage ton ressenti sur le livre, le jeu ou une rencontre. Ton message s'affiche ici et peut aussi être envoyé directement à William pour rejoindre le Livre d'or officiel.
         </p>
@@ -1325,7 +1331,42 @@
       window.location.href = "mailto:W.bridoux89@gmail.com?subject=" + subject + "&body=" + body;
     }
 
+    // Global Application View Counter (CounterAPI + local fallback)
+    function initViewCounter() {
+      const textEl = document.getElementById('viewCounterText');
+      if (!textEl) return;
+
+      const hasCountedSession = sessionStorage.getItem('lga_view_counted');
+      const endpoint = hasCountedSession
+        ? 'https://api.counterapi.dev/v1/le-grand-amour-william-bridoux/vues'
+        : 'https://api.counterapi.dev/v1/le-grand-amour-william-bridoux/vues/up';
+
+      fetch(endpoint)
+        .then(res => res.json())
+        .then(data => {
+          if (data && typeof data.count === 'number') {
+            sessionStorage.setItem('lga_view_counted', 'true');
+            localStorage.setItem('lga_last_known_views', String(data.count));
+            const label = data.count > 1 ? 'vues de l’application' : 'vue de l’application';
+            textEl.textContent = data.count.toLocaleString('fr-FR') + ' ' + label;
+          } else {
+            throw new Error('Invalid counter payload');
+          }
+        })
+        .catch(() => {
+          let localViews = parseInt(localStorage.getItem('lga_last_known_views') || '0', 10);
+          if (!hasCountedSession) {
+            localViews += 1;
+            localStorage.setItem('lga_last_known_views', String(localViews));
+            sessionStorage.setItem('lga_view_counted', 'true');
+          }
+          const label = localViews > 1 ? 'vues de l’application' : 'vue de l’application';
+          textEl.textContent = localViews.toLocaleString('fr-FR') + ' ' + label;
+        });
+    }
+
     // Initial render
+    initViewCounter();
     renderGuestbook();
     renderChapter(currentChapterIndex);
   </script>
